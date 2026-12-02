@@ -52,6 +52,13 @@ cd build/linux-release/bin
 - **Sound:** `--audio sdl` (the default device of PipeWire, PulseAudio or ALSA).
 - **Gamepads:** any controller SDL3 knows; buttons are mapped by position (see [Input](input.md)).
 
+## Where data goes
+
+Everything stays next to the build, so the folder is portable: saves and game data in
+`build/linux-release/hdd/`, settings in `bin/config.json`, and the shader cache in `bin/cache/shaders/`
+(the starter `config.json` sets `shader_cache`, as the packaged Windows build does). `--hdd-dir`,
+`--shader-cache` and `--config` move them. Deleting or cleaning `build/linux-release` deletes the saves too.
+
 ## Differences from the other platforms
 
 - **Thread priorities:** the audio and SPU threads ask for a negative nice value. Without
