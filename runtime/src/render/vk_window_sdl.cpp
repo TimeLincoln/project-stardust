@@ -279,9 +279,9 @@ private:
     bool open(std::string& error) {
         if (!ensureVideo(error)) return false;
         const ClientSize wanted = presetClientSize(static_cast<WindowSizePreset>(preset_.load()));
-        window_ = SDL_CreateWindow(kWindowTitle, static_cast<int>(wanted.width), static_cast<int>(wanted.height),
-                                   SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
-                                           SDL_WINDOW_HIDDEN);
+        window_ = SDL_CreateWindow(
+                kWindowTitle, static_cast<int>(wanted.width), static_cast<int>(wanted.height),
+                SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_HIDDEN);
         if (window_ == nullptr) {
             error = std::format("SDL_CreateWindow failed: {}", SDL_GetError());
             return false;
@@ -402,9 +402,7 @@ private:
                 deliver(event, key ? WindowEventKind::Key : WindowEventKind::Other, key);
                 return;
             }
-            case SDL_EVENT_WINDOW_FOCUS_GAINED:
-                deliver(event, WindowEventKind::FocusGained, std::nullopt);
-                return;
+            case SDL_EVENT_WINDOW_FOCUS_GAINED: deliver(event, WindowEventKind::FocusGained, std::nullopt); return;
             case SDL_EVENT_WINDOW_FOCUS_LOST:
                 deliver(event, WindowEventKind::FocusLost, std::nullopt);
                 if (on_focus_lost_) on_focus_lost_();

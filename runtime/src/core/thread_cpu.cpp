@@ -147,7 +147,8 @@ std::vector<HostThreadCpu> hostThreadCpuSnapshot() {
         // Fails once the thread has ended; the figure then stays at its final value.
         timespec ts{};
         if (clock_gettime(thread.clock, &ts) == 0) {
-            thread.last_ns = static_cast<std::uint64_t>(ts.tv_sec) * 1'000'000'000u + static_cast<std::uint64_t>(ts.tv_nsec);
+            thread.last_ns =
+                    static_cast<std::uint64_t>(ts.tv_sec) * 1'000'000'000u + static_cast<std::uint64_t>(ts.tv_nsec);
         }
         out.push_back({thread.label, thread.last_ns / 1000});
     }

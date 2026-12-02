@@ -58,13 +58,12 @@ public:
         SDL_GetAudioDeviceFormat(SDL_GetAudioStreamDevice(stream), &device_spec, &device_frames);
         const char* driver = SDL_GetCurrentAudioDriver();
         const char* device_name = SDL_GetAudioDeviceName(SDL_GetAudioStreamDevice(stream));
-        std::string description = std::format("{} device \"{}\", {} Hz {} ch, device buffer {} frames",
-                                              driver != nullptr ? driver : "?",
-                                              device_name != nullptr ? device_name : "default", device_spec.freq,
-                                              device_spec.channels, device_frames);
-        return std::unique_ptr<RenderStream>(
-                new SdlAudioStream(stream, static_cast<std::uint32_t>(std::max(device_frames, 0)),
-                                   std::move(description)));
+        std::string description =
+                std::format("{} device \"{}\", {} Hz {} ch, device buffer {} frames", driver != nullptr ? driver : "?",
+                            device_name != nullptr ? device_name : "default", device_spec.freq, device_spec.channels,
+                            device_frames);
+        return std::unique_ptr<RenderStream>(new SdlAudioStream(
+                stream, static_cast<std::uint32_t>(std::max(device_frames, 0)), std::move(description)));
     }
 
     ~SdlAudioStream() override { SDL_DestroyAudioStream(stream_); }
@@ -113,7 +112,8 @@ public:
 
 private:
     SdlAudioStream(SDL_AudioStream* stream, std::uint32_t period_frames, std::string description)
-        : stream_(stream), period_frames_(std::min(period_frames, kBufferFrames / 2)),
+        : stream_(stream),
+          period_frames_(std::min(period_frames, kBufferFrames / 2)),
           description_(std::move(description)) {}
 
     void logOnceError() {
@@ -141,7 +141,9 @@ std::unique_ptr<AudioOutput> makeSdlAudioOutput() {
     if (!ensureAudioSubsystem(error)) logWarn("sshd: audio: sdl: {}", error);
     StreamOutputOptions options;
     options.name = "sdl";
-    options.status_text = [](RenderStatus status) { return status < 0 ? std::string("SDL error") : std::to_string(status); };
+    options.status_text = [](RenderStatus status) {
+        return status < 0 ? std::string("SDL error") : std::to_string(status);
+    };
     return makeStreamOutput(makeSdlAudioStreamFactory(), std::move(options));
 }
 

@@ -14,11 +14,11 @@ namespace {
 
 constexpr std::size_t kMaxChunk = std::size_t{1} << 30;  // EVP update lengths are int
 
-const EVP_CIPHER* aesCipher(std::size_t keySize, bool cbc) {
-    if (keySize == 16) {
+const EVP_CIPHER* aesCipher(std::size_t key_size, bool cbc) {
+    if (key_size == 16) {
         return cbc ? EVP_aes_128_cbc() : EVP_aes_128_ecb();
     }
-    if (keySize == 32) {
+    if (key_size == 32) {
         return cbc ? EVP_aes_256_cbc() : EVP_aes_256_ecb();
     }
     return nullptr;

@@ -176,7 +176,8 @@ bool queryRegion(std::uintptr_t address, unsigned& protection, std::uintptr_t& r
         buffer[filled] = '\0';
         char* line = buffer;
         char* newline;
-        while ((newline = static_cast<char*>(std::memchr(line, '\n', filled - static_cast<std::size_t>(line - buffer)))) != nullptr) {
+        while ((newline = static_cast<char*>(
+                        std::memchr(line, '\n', filled - static_cast<std::size_t>(line - buffer)))) != nullptr) {
             *newline = '\0';
             char* cursor = line;
             const std::uintptr_t begin = std::strtoull(cursor, &cursor, 16);
