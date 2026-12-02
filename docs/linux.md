@@ -20,19 +20,25 @@ directory is the folder that holds `PS3_GAME`.
 
 ## Build
 
+`tools/build.sh` (see [Building](building.md#toolsbuildsh)) defaults to the `linux-release` preset on
+Linux. Paths may be relative to the current directory and may contain spaces; quote them.
+
 ```sh
-cmake --preset linux-release -DSSHD_EBOOT_ELF=/path/to/EBOOT.ELF -DSSHD_PUP=/path/to/PS3UPDAT.PUP
+tools/build.sh --eboot-elf "path/to/EBOOT.ELF" --pup "path/to/PS3UPDAT.PUP"
 ninja -C build/linux-release sshd_inputs        # libsre and the system font from the PUP
 
-python3 tools/ps3tool.py emit /path/to/EBOOT.ELF --chunks 256 --out generated/ppu
+python3 tools/ps3tool.py emit "path/to/EBOOT.ELF" --chunks 256 --out generated/ppu
 python3 tools/ps3tool.py emit generated/inputs/libsre.reloc.elf --db config/libsre_functions.json \
     --symbol-prefix libsre --chunks 4 --out generated/ppu/libsre --max-unhandled 0
-python3 tools/ps3tool.py spu-emit --eboot /path/to/EBOOT.ELF --libsre generated/inputs/libsre.reloc.elf \
+python3 tools/ps3tool.py spu-emit --eboot "path/to/EBOOT.ELF" --libsre generated/inputs/libsre.reloc.elf \
     --out generated/ppu/spu --max-unhandled 0
 
-cmake --preset linux-release -DSSHD_PPU_GENERATED_DIR="$PWD/generated/ppu" -DSSHD_GAME_DIR=/path/to/game-dir
-ninja -C build/linux-release sshd_game
+tools/build.sh --eboot-elf "path/to/EBOOT.ELF" --pup "path/to/PS3UPDAT.PUP" \
+    --generated-dir generated/ppu --game-dir "path/to/game dir"
 ```
+
+Plain `cmake --preset linux-release -D...` works as well; CMake makes relative `SSHD_*` paths absolute
+against the directory it is run from.
 
 ## Play
 
